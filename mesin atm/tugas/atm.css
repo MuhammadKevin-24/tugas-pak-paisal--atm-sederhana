@@ -1,0 +1,181 @@
+/* ATM Styling */
+body {
+    background: linear-gradient(135deg, #b6c90e 0%, #e66d0a 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #d03f26, #153454) !important;
+    border-radius: 15px 15px 0 0 !important;
+}
+
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.form-control {
+    border-radius: 10px;
+    border: 2px solid #54035c;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #5285bd;
+    box-shadow: 0 0 0 0.2rem rgba(46, 60, 76, 0.25);
+}
+
+.alert {
+    border-radius: 10px;
+    border: none;
+}
+
+.list-group-item {
+    border-radius: 10px;
+    margin-bottom: 5px;
+    border: 1px solid #ffea00;
+}
+
+/* ATM Screen Animation */
+.screen-transition {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 576px) {
+    .container-fluid {
+        padding: 10px;
+    }
+    
+    .card {
+        margin: 0;
+    }
+}
+
+/* ATM Keypad Style */
+.atm-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.atm-key {
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    background: #062852;
+    transition: all 0.2s ease;
+}
+
+.atm-key:hover {
+    background: #e42f81;
+    transform: scale(1.05);
+}
+
+.atm-key:active {
+    background: #326295;
+    color: rgb(87, 26, 26);
+    transform: scale(0.95);
+}
+
+/* Transaction History Styling */
+.transaction-item {
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: #546576;
+}
+
+.transaction-item.deposit {
+    border-left: 4px solid #94a698;
+}
+
+.transaction-item.withdraw {
+    border-left: 4px solid #9b636e;
+}
+
+.transaction-item.balance-check {
+    border-left: 4px solid #f4ecf7;
+}
+
+.transaction-date {
+    font-size: 0.8em;
+    color: #0d5798;
+}
+
+.transaction-amount {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #9c8383;
+    border-top: 3px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Success/Error Colors */
+.success-message {
+    background-color: #141b70;
+    color: #155724;
+    border-radius: 10px;
+}
+
+.error-message {
+    background-color: #16f070;
+    color: #721c24;
+    border-radius: 10px;
+}
+
+/* Balance Display */
+.balance-display {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #007bff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ATM Logo */
+.atm-logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: rgb(184, 31, 205);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}

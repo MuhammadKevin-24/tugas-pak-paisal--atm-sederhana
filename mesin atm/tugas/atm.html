@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesin ATM - Bank Kevin Gacor</title>
+    <link href="assest/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="atm.css">
+</head>
+<body>
+    <div class="container-fluid bg-light min-vh-100 py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h3><i class="bi bi-credit-card"></i> ATM Bank Kevin</h3>
+                    </div>
+                    
+                    <!-- Login Screen -->
+                    <div id="loginScreen" class="card-body">
+                        <h5 class="card-title text-center mb-4">Masukkan Sandi cs</h5>
+                        <div class="mb-3">
+                            <input type="password" id="pinInput" class="form-control text-center" maxlength="6" placeholder="******">
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" onclick="login()">Masuk</button>
+                        </div>
+                        <div id="loginError" class="alert alert-danger mt-3 d-none">
+                            PIN salah! Silakan coba lagi.
+                        </div>
+                    </div>
+
+                    <!-- Main Menu -->
+                    <div id="mainMenu" class="card-body d-none">
+                        <h5 class="card-title text-center mb-4">Selamat Datang Cs, <span id="userName">Nasabah</span></h5>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-primary" onclick="showBalance()">
+                                <i class="bi bi-wallet2"></i> Cek Saldo
+                            </button>
+                            <button class="btn btn-outline-success" onclick="showDeposit()">
+                                <i class="bi bi-arrow-down-circle"></i> Deposit
+                            </button>
+                            <button class="btn btn-outline-warning" onclick="showWithdraw()">
+                                <i class="bi bi-arrow-up-circle"></i> withdraw 
+                            </button>
+                            <button class="btn btn-outline-info" onclick="showHistory()">
+                                <i class="bi bi-clock-history"></i> Riwayat Transaksi
+                            </button>
+                            <button class="btn btn-danger" onclick="logout()">
+                                <i class="bi bi-box-arrow-right"></i> Cabut
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Balance Screen -->
+                    <div id="balanceScreen" class="card-body d-none">
+                        <h5 class="card-title text-center mb-4">Saldo Cs</h5>
+                        <div class="alert alert-info text-center">
+                            <h3>Rp <span id="balanceAmount">0</span></h3>
+                        </div>
+                        <button class="btn btn-secondary" onclick="backToMenu()">Kembali</button>
+                    </div>
+
+                    <!-- Deposit Screen -->
+                    <div id="depositScreen" class="card-body d-none">
+                        <h5 class="card-title text-center mb-4">Deposit</h5>
+                        <div class="mb-3">
+                            <label class="form-label">Jumlah Deposit(Rp)</label>
+                            <input type="number" id="depositAmount" class="form-control" min="50000" step="50000" placeholder="50000">
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-success" onclick="deposit()">Deposit</button>
+                            <button class="btn btn-secondary" onclick="backToMenu()">Batal</button>
+                        </div>
+                    </div>
+
+                    <!-- Withdraw Screen -->
+                    <div id="withdrawScreen" class="card-body d-none">
+                        <h5 class="card-title text-center mb-4">Tarik Tunai</h5>
+                        <div class="mb-3">
+                            <label class="form-label">Pilih Nominal</label>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-outline-primary" onclick="withdraw(50000)">Rp 50.000</button>
+                                <button class="btn btn-outline-primary" onclick="withdraw(100000)">Rp 100.000</button>
+                                <button class="btn btn-outline-primary" onclick="withdraw(200000)">Rp 200.000</button>
+                                <button class="btn btn-outline-primary" onclick="withdraw(500000)">Rp 500.000</button>
+                                <button class="btn btn-outline-primary" onclick="withdraw(1000000)">Rp 1.000.000</button>
+                            </div>
+                            <div class="mt-3">
+                                <label class="form-label">Atau masukkan jumlah lain:</label>
+                                <input type="number" id="customWithdrawAmount" class="form-control" min="50000" step="50000" placeholder="50000">
+                                <button class="btn btn-primary mt-2" onclick="customWithdraw()">Tarik</button>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" onclick="backToMenu()">Batal</button>
+                    </div>
+
+                    <!-- History Screen -->
+                    <div id="historyScreen" class="card-body d-none">
+                        <h5 class="card-title text-center mb-4">Riwayat Transaksi</h5>
+                        <div id="transactionHistory" class="list-group">
+                            <!-- Transaction history will be populated here -->
+                        </div>
+                        <button class="btn btn-secondary mt-3" onclick="backToMenu()">Kembali</button>
+                    </div>
+
+                    <!-- Transaction Result -->
+                    <div id="resultScreen" class="card-body d-none">
+                        <div id="resultMessage" class="alert text-center">
+                            <!-- Success/Error message will appear here -->
+                        </div>
+                        <button class="btn btn-primary" onclick="backToMenu()">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="atm.js"></script>
+</body>
+</html>
